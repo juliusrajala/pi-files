@@ -34,6 +34,20 @@ See [sesh/README.md](sesh/README.md) for setup and offline validation. The helpe
 
 The active host preset and host credentials are not changed automatically. Review the project image before supplying selected credentials. Use an isolated clone and `network: "none"` for offline work.
 
+### Orcha worker sessions
+
+`extensions/orcha-worker.ts` supplies the opt-in worker protocol. Include that file in the selected package's `extensions` filter. Keep the existing `src` program folder selected; it contains the capture helper. Normal sessions register no worker tools unless `--orcha-worker` is set.
+
+The orchestrator supplies `--orcha-turn`, a correlation UUID in `--orcha-token`, an immutable `--orcha-base-revision`, and `--orcha-max-patch-bytes`. It runs Pi in native JSON mode. `--orcha-output` defaults to the retained `/home/session/output` directory. Missing or invalid worker arguments do not enable the tools.
+
+- `requestUserInput` ends the current turn with a bounded question. It does not capture or commit changes.
+- `finishJob` reports completed or failed work. A terminal tool must be called alone.
+- Successful completion packages changes against the selected base commit. Capture disables Git hooks and filesystem monitoring, creates a local packaging commit when needed, and writes an atomic, bounded `change.patch` artifact. It does not access remotes, push, or create PRs.
+- Native `entry_appended` events carry an `orcha-worker-result` custom entry. Protocol version 2 includes the turn, correlation UUID, base revision, outcome, and nullable artifact metadata. The backend also requires `agent_settled`; ordinary assistant text is not completion.
+- Capture failure reports failed work. The backend retains the checkout. The host verifies shutdown and reads the artifact before its separate publication path runs.
+
+There is no standalone worker script to install in the project image. The extension and its helper run through the selected, read-only `pi-files` package. This does not change the selected host settings or credentials automatically.
+
 ## Local configuration
 
 Copy `config/settings.json.example` and `config/keybindings.json.example` only when needed. Never commit populated configuration, credentials, sessions, or analytics data.
