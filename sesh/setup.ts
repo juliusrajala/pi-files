@@ -64,7 +64,6 @@ export async function setupPiPreset() {
   }
   const agentFiles: Record<string, string> = { "settings.json": settingsPath };
   for (const name of [
-    "auto-model.json",
     "command-permission.json",
     "keybindings.json",
     "mcp.json",

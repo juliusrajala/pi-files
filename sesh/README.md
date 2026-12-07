@@ -31,7 +31,6 @@ Create one private JSON file outside all project folders. Use absolute paths. Ma
   ],
   "agentFiles": {
     "settings.json": "/absolute/path/.pi/agent/settings.json",
-    "auto-model.json": "/absolute/path/.pi/agent/auto-model.json",
     "command-permission.json": "/absolute/path/.pi/agent/command-permission.json"
   },
   "credentials": {

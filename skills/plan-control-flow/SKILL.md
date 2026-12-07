@@ -5,9 +5,9 @@ description: Automatically plan non-trivial code changes before implementation, 
 
 # Plan the change
 
-Use this skill by default for non-trivial implementation work, even when the user did not ask for a plan. A task is non-trivial when it spans files or components, changes control flow, APIs, data models, or persistence, or has important design choices. Skip the plan for small, local edits with an obvious solution.
+Use this skill for changes that span components, change control flow or APIs, alter data models or persistence, or involve important design choices. For routine work, inspect the relevant code and proceed without a formal plan.
 
-Inspect the existing code before planning. Trace relevant entry points, callers, and current behavior. Present a concise plan before editing so the user can review the design. Pause for the user's response before implementation.
+Inspect the code before planning. Trace relevant entry points, callers, and current behavior. For a substantial change, make a concise plan and continue with implementation unless the user asks to review the plan or a decision needs the user's input. Pause when the scope, safety, or behavior is unclear.
 
 Separate the design levels:
 
@@ -45,8 +45,8 @@ Show affected public or internal interfaces, including input, output, errors, an
 Format:
 
 PUT /api/resources/:slug
-  request:  { destination: string }
-  response: { resource: Resource }
+request: { destination: string }
+response: { resource: Resource }
 
 or GraphQL format when relevant
 
@@ -61,9 +61,9 @@ Describe persistence, migrations, and rollback needs. Use SQL when a database sc
 Use SQL:
 
 CREATE TABLE resource (
-  slug         TEXT PRIMARY KEY,
-  destination  TEXT NOT NULL,
-  created_at   TIMESTAMPTZ NOT NULL DEFAULT now()
+slug TEXT PRIMARY KEY,
+destination TEXT NOT NULL,
+created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 ## Files
@@ -80,8 +80,9 @@ Call out edge cases, failure handling, compatibility concerns, and work that is 
 
 ## File tree example
 
- src
- └── resource
-+    ├── resource-client.ts      # NEW - wraps API contract calls
-+    ├── resource-client.test.ts # NEW - covers request/response mapping
-~    └── resource-route.ts       # MODIFIED - wires create action into UI
+src
+└── resource
+
+- ├── resource-client.ts # NEW - wraps API contract calls
+- ├── resource-client.test.ts # NEW - covers request/response mapping
+  ~ └── resource-route.ts # MODIFIED - wires create action into UI
